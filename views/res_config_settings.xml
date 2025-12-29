@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_late_checkin" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.late.checkin.deduction</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='hr_attendance']" position="inside">
+                <block title="Late Check-in Deduction">
+                    <setting id="late_checkin_deduction" company_dependent="1">
+                        <field name="late_checkin_limit" class="text-center" style="width: 10%; min-width: 4rem;"/>
+                        <span class="o_form_label">Late Check-ins</span>
+                        <field name="salary_deduction_days" class="text-center" style="width: 10%; min-width: 4rem;"/>
+                        <span class="o_form_label">Days Salary Will Deduct.</span>
+                        <div class="text-muted">
+                            Specify how many late check-ins will trigger a salary deduction, and how many days will be deducted.
+                        </div>
+                    </setting>
+
+                    <setting id="late_checkin_tolerance" company_dependent="1">
+                        <field name="tolerance_time_for_late_check_in" class="text-center" style="width: 10%; min-width: 4rem;"/>
+                        <span class="o_form_label">Minutes</span>
+                        <div class="text-muted">
+                            Specify the allowed tolerance time in minutes for late check-in before counting as late.
+                        </div>
+                    </setting>
+                </block>
+
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

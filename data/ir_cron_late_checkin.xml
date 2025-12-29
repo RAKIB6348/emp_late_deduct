@@ -1,0 +1,12 @@
+<odoo>
+    <record id="ir_cron_update_late_checkin_records" model="ir.cron">
+        <field name="name">Update Late Check-in Records</field>
+        <field name="model_id" ref="model_late_check_in"/>
+        <field name="state">code</field>
+        <field name="code">model.cron_update_late_checkin_records()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+</odoo>
